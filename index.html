@@ -1,110 +1,226 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#174a73" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="LehrerCoach" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#315f84">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LehrerCoach">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <title>LehrerCoach</title>
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/app.css">
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Hauptnavigation">
+    <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-mark">LC</div>
-        <div><strong>LehrerCoach</strong><span>Schulstart 2026/27</span></div>
+        <div>
+          <strong>LehrerCoach</strong>
+          <span>Schuljahr 2026/27</span>
+        </div>
       </div>
-      <nav id="nav">
-        <button class="nav-btn active" data-view="dashboard">⌂ <span>Heute</span></button>
-        <button class="nav-btn" data-view="classes">👥 <span>Lerngruppen</span></button>
-        <button class="nav-btn" data-view="schedule">▦ <span>Stundenplan</span></button>
-        <button class="nav-btn" data-view="tasks">✓ <span>To-dos</span></button>
-        <button class="nav-btn" data-view="appointments">◷ <span>Termine</span></button>
-        <button class="nav-btn" data-view="settings">⚙ <span>Einstellungen</span></button>
+
+      <nav class="navigation" aria-label="Hauptnavigation">
+        <button class="nav-button is-active" data-view="dashboard">🏠 <span>Heute</span></button>
+        <button class="nav-button" data-view="classes">👥 <span>Klassen</span></button>
+        <button class="nav-button" data-view="timetable">📅 <span>Stundenplan</span></button>
+        <button class="nav-button" data-view="todos">✅ <span>To-dos</span></button>
+        <button class="nav-button" data-view="appointments">📌 <span>Termine</span></button>
+        <button class="nav-button" data-view="reviews">📝 <span>Rückblicke</span></button>
+        <button class="nav-button" data-view="settings">⚙️ <span>Einstellungen</span></button>
       </nav>
-      <div class="version">Version 0.1 · Daten lokal</div>
+
+      <div class="sidebar-status">
+        <strong>LehrerCoach 1.0</strong>
+        <span>Stabiles Fundament</span>
+      </div>
     </aside>
 
-    <main>
+    <main class="main-content">
       <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Menü öffnen">☰</button>
-        <div><p id="todayLabel" class="eyebrow"></p><h1 id="pageTitle">Guten Abend</h1></div>
-        <button class="primary small" id="quickAdd">＋ Schnell hinzufügen</button>
+        <button class="icon-button mobile-only" id="menuButton" aria-label="Menü öffnen">☰</button>
+        <div>
+          <p class="eyebrow" id="weekdayLabel">Heute</p>
+          <h1 id="pageTitle">Heute</h1>
+        </div>
+        <button class="primary-button compact" id="quickAddButton">+ Schnell hinzufügen</button>
       </header>
 
-      <section id="dashboard" class="view active">
-        <div class="hero card">
-          <div><span class="pill">SCHULSTART · 11.08.2026</span><h2>Dein Schultag auf einen Blick</h2><p>Stunden, offene Aufgaben und Termine – ohne Dateisuche.</p></div>
-          <div class="date-tile"><strong id="dateDay">–</strong><span id="dateMonth">–</span></div>
-        </div>
-        <div class="grid dashboard-grid">
-          <article class="card span-2">
-            <div class="section-head"><div><p class="eyebrow">HEUTE</p><h3>Unterricht</h3></div><button class="text-btn" data-go="schedule">Stundenplan bearbeiten →</button></div>
-            <div id="todayLessons" class="lesson-list empty-state">Noch keine Stunden für heute eingetragen.</div>
+      <section class="view is-active" id="view-dashboard">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div>
+              <p class="eyebrow" id="dateLabel"></p>
+              <h2>Guten Morgen!</h2>
+              <p class="muted">Dein Schultag auf einen Blick – Unterricht, Aufgaben und Termine an einem Ort.</p>
+            </div>
+            <div class="button-row">
+              <button class="primary-button" data-jump="timetable">Stundenplan öffnen</button>
+              <button class="secondary-button" data-jump="reviews">Rückblick erfassen</button>
+            </div>
           </article>
-          <article class="card focus-card">
-            <p class="eyebrow">ALS NÄCHSTES</p>
-            <div id="nextLesson"><h3>Noch offen</h3><p>Trage deinen Stundenplan ein.</p></div>
-            <button class="primary full" data-go="classes">Lerngruppe öffnen</button>
-          </article>
-          <article class="card">
-            <div class="section-head"><div><p class="eyebrow">TO-DOS</p><h3>Heute wichtig</h3></div><button class="text-btn" data-go="tasks">Alle →</button></div>
-            <div id="dashboardTasks"></div>
-          </article>
-          <article class="card">
-            <div class="section-head"><div><p class="eyebrow">TERMINE</p><h3>Demnächst</h3></div><button class="text-btn" data-go="appointments">Alle →</button></div>
-            <div id="dashboardAppointments"></div>
-          </article>
-          <article class="card span-2 note-card">
-            <div><p class="eyebrow">UNTERRICHTSGEDÄCHTNIS</p><h3>Nach der Stunde kurz festhalten</h3><p>Was wurde geschafft? Was bleibt offen? Diese Funktion wird in v0.2 direkt mit jeder Lerngruppe verbunden.</p></div>
-            <button class="secondary" disabled>Rückblick folgt in v0.2</button>
+
+          <article class="next-card">
+            <p class="eyebrow light">Als Nächstes</p>
+            <h3 id="nextLessonTitle">Noch keine Stunde geplant</h3>
+            <p id="nextLessonMeta">Trage deinen Stundenplan ein.</p>
+            <button class="link-button light" data-jump="timetable">Jetzt eintragen →</button>
           </article>
         </div>
+
+        <div class="dashboard-grid">
+          <section class="panel span-2">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Heute</p>
+                <h2>Unterricht</h2>
+              </div>
+              <button class="link-button" data-jump="timetable">Alles anzeigen</button>
+            </div>
+            <div id="todayLessons" class="empty-state">Noch keine Stunden für heute eingetragen.</div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Fokus</p>
+                <h2>To-dos</h2>
+              </div>
+              <button class="link-button" data-jump="todos">Bearbeiten</button>
+            </div>
+            <div id="dashboardTodos" class="empty-state">Noch keine offenen Aufgaben.</div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Kalender</p>
+                <h2>Termine</h2>
+              </div>
+              <button class="link-button" data-jump="appointments">Bearbeiten</button>
+            </div>
+            <div id="dashboardAppointments" class="empty-state">Keine anstehenden Termine.</div>
+          </section>
+
+          <section class="panel span-2">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Direktzugriff</p>
+                <h2>Meine Lerngruppen</h2>
+              </div>
+              <button class="link-button" data-jump="classes">Alle öffnen</button>
+            </div>
+            <div id="dashboardClassCards" class="class-grid"></div>
+          </section>
+        </div>
       </section>
 
-      <section id="classes" class="view">
-        <div class="section-head page-head"><div><p class="eyebrow">UNTERRICHT</p><h2>Meine Lerngruppen</h2></div></div>
-        <div id="classGrid" class="class-grid"></div>
+      <section class="view" id="view-classes">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Unterricht 2026/27</p>
+            <h2>Meine Lerngruppen</h2>
+            <p class="muted">Jede Lerngruppe wird später um Materialien, Planungen und Schülerübersichten ergänzt.</p>
+          </div>
+        </div>
+        <div id="classCards" class="class-grid large"></div>
       </section>
 
-      <section id="schedule" class="view">
-        <div class="section-head page-head"><div><p class="eyebrow">WOCHENÜBERSICHT</p><h2>Stundenplan</h2></div><button class="primary" id="addLesson">＋ Stunde</button></div>
-        <div id="scheduleGrid" class="schedule-grid"></div>
+      <section class="view" id="view-timetable">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Wochenansicht</p>
+            <h2>Stundenplan</h2>
+            <p class="muted">Dein Wochenplan wird lokal auf diesem Gerät gespeichert.</p>
+          </div>
+          <button class="primary-button" id="addLessonButton">+ Stunde</button>
+        </div>
+        <div id="timetableGrid" class="timetable-grid"></div>
       </section>
 
-      <section id="tasks" class="view">
-        <div class="section-head page-head"><div><p class="eyebrow">ORGANISATION</p><h2>To-dos</h2></div><button class="primary" id="addTask">＋ Aufgabe</button></div>
-        <div id="taskList" class="stack"></div>
+      <section class="view" id="view-todos">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Organisation</p>
+            <h2>To-dos</h2>
+            <p class="muted">Aufgaben für Unterricht, Klassenleitung und Schulorganisation.</p>
+          </div>
+          <button class="primary-button" id="addTodoButton">+ Aufgabe</button>
+        </div>
+        <div id="todoList" class="stack-list"></div>
       </section>
 
-      <section id="appointments" class="view">
-        <div class="section-head page-head"><div><p class="eyebrow">KALENDER</p><h2>Termine & Konferenzen</h2></div><button class="primary" id="addAppointment">＋ Termin</button></div>
-        <div id="appointmentList" class="stack"></div>
+      <section class="view" id="view-appointments">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Kalender</p>
+            <h2>Termine und Konferenzen</h2>
+            <p class="muted">Schulische Termine, Fristen, Elternabende und SSD-Treffen.</p>
+          </div>
+          <button class="primary-button" id="addAppointmentButton">+ Termin</button>
+        </div>
+        <div id="appointmentList" class="stack-list"></div>
       </section>
 
-      <section id="settings" class="view">
-        <div class="section-head page-head"><div><p class="eyebrow">SYSTEM</p><h2>Einstellungen</h2></div></div>
+      <section class="view" id="view-reviews">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">Unterrichtsgedächtnis</p>
+            <h2>Stundenrückblicke</h2>
+            <p class="muted">In wenigen Sekunden festhalten, was geschafft wurde und wie es weitergeht.</p>
+          </div>
+          <button class="primary-button" id="addReviewButton">+ Rückblick</button>
+        </div>
+        <div id="reviewList" class="stack-list"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow">System</p>
+            <h2>Einstellungen</h2>
+            <p class="muted">Die Daten dieser Version werden ausschließlich lokal im Browser gespeichert.</p>
+          </div>
+        </div>
+
         <div class="settings-grid">
-          <article class="card"><h3>Datenspeicherung</h3><p>Alle Einträge bleiben zunächst ausschließlich in diesem Browser auf diesem Gerät.</p><button class="secondary" id="exportData">Daten sichern</button></article>
-          <article class="card"><h3>Daten wiederherstellen</h3><p>Eine zuvor exportierte LehrerCoach-Sicherung einlesen.</p><label class="secondary file-label">Sicherung auswählen<input id="importData" type="file" accept="application/json" hidden></label></article>
-          <article class="card danger-zone"><h3>Lokale Daten löschen</h3><p>Setzt Aufgaben, Termine und Stundenplan zurück.</p><button class="danger" id="resetData">Alles zurücksetzen</button></article>
+          <article class="panel">
+            <h3>Datensicherung</h3>
+            <p class="muted">Exportiere deine Einträge als JSON-Datei oder importiere eine vorhandene Sicherung.</p>
+            <div class="button-row">
+              <button class="primary-button" id="exportButton">Daten exportieren</button>
+              <label class="secondary-button file-button">
+                Daten importieren
+                <input type="file" id="importInput" accept="application/json">
+              </label>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3>Lokale Daten löschen</h3>
+            <p class="muted">Löscht Stundenplan, To-dos, Termine und Rückblicke auf diesem Gerät.</p>
+            <button class="danger-button" id="resetButton">Lokale Daten löschen</button>
+          </article>
         </div>
       </section>
     </main>
   </div>
 
-  <dialog id="entryDialog">
-    <form method="dialog" id="entryForm">
-      <div class="dialog-head"><h3 id="dialogTitle">Eintrag hinzufügen</h3><button value="cancel" class="icon-btn">×</button></div>
-      <div id="formFields"></div>
-      <div class="dialog-actions"><button value="cancel" class="secondary">Abbrechen</button><button value="default" class="primary" id="saveEntry">Speichern</button></div>
-    </form>
-  </dialog>
-  <div id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Eintrag hinzufügen</h2>
+        <button class="icon-button" id="closeModalButton" aria-label="Schließen">✕</button>
+      </div>
+      <form id="dynamicForm" class="form-grid"></form>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>

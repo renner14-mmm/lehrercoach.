@@ -1,27 +1,46 @@
-# LehrerCoach v0.1 – Schulstart
+# LehrerCoach 1.0
+
+Dies ist die dauerhafte technische Basis des LehrerCoach.
+
+## Grundprinzip
+
+Die Struktur bleibt bestehen. Neue Funktionen werden künftig in die vorhandenen Bereiche ergänzt:
+
+- `assets/css` – gemeinsames Design
+- `assets/js/core` – Datenspeicherung und Hilfsfunktionen
+- `assets/js/modules` – Funktionen der Plattform
+- `modules` – spätere Unterrichts- und Organisationsbereiche
+- `data` – strukturierte Konfigurationsdaten
+- `docs` – Dokumentation und Entwicklungslog
 
 ## Enthalten
-- iPad-/Mac-optimiertes Dashboard
-- Lerngruppen für 2026/27
+
+- Dashboard
+- Lerngruppen 2026/27
 - Stundenplan
 - To-dos
-- Termine und Konferenzen
-- lokale Datenspeicherung
-- Export/Import einer lokalen Sicherung
+- Termine
+- Stundenrückblicke
+- lokale Speicherung
+- Export und Import
 - installierbare PWA-Grundlage
-- Offline-Cache
+- Offline-App-Shell
+- responsive Darstellung für iPad, iPhone und Mac
 
-## Auf GitHub hochladen
-1. Repository `lehrercoach` öffnen.
-2. **Add file → Upload files** wählen.
-3. Den **Inhalt dieses Ordners** hochladen (nicht den übergeordneten Ordner).
-4. Unten **Commit changes** bestätigen.
-5. Unter **Settings → Pages** bei *Build and deployment* `Deploy from a branch` wählen.
-6. Branch `main`, Ordner `/(root)` auswählen und speichern.
-7. Nach kurzer Wartezeit erscheint oben die veröffentlichte Adresse.
+## GitHub Pages veröffentlichen
+
+1. Den Inhalt dieses Ordners in das Repository `lehrercoach` hochladen.
+2. Vorhandene Dateien mit gleichem Namen ersetzen.
+3. Unter `Settings → Pages` auswählen:
+   - Source: `Deploy from a branch`
+   - Branch: `main`
+   - Ordner: `/ (root)`
+4. Speichern.
+5. Die angezeigte Adresse öffnen.
+6. Auf dem iPad in Safari: `Teilen → Zum Home-Bildschirm`.
 
 ## Datenschutz
-Keine Namen oder sensiblen Schülerdaten in das öffentliche Repository eintragen. Die momentan angelegten Aufgaben, Termine und Stundenplandaten werden nur lokal im jeweiligen Browser gespeichert.
 
-## Update-Prinzip
-Spätere Releases ersetzen die Programmdateien. Vor einem größeren Update über **Einstellungen → Daten sichern** eine JSON-Sicherung herunterladen.
+Das Repository ist öffentlich. Deshalb niemals echte Schülernamen, Gesundheitsdaten, Notenlisten oder andere vertrauliche Daten hochladen.
+
+Persönliche Einträge in Stundenplan, To-dos, Terminen und Rückblicken werden lokal im Browser gespeichert und nicht in GitHub geschrieben.
